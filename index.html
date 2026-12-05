@@ -14,8 +14,8 @@
     document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
       ? savedTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
-  <link rel="stylesheet" href="profile.css?v=20261021-skills-columns">
-  <script src="main.js?v=20261018-theme" defer></script>
+  <link rel="stylesheet" href="profile.css?v=20261206-white">
+  <script src="main.js?v=20261206-closing3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -26,6 +26,9 @@
     <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
     <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8m-8 4h8"/></symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6 9V4h12v5"/><rect x="3" y="9" width="18" height="7" rx="2"/><path d="M7 16h10v4H7z"/></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
     <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></symbol>
     <!-- Brand paths: Simple Icons, CC0-1.0. Brand marks belong to their respective owners. -->
@@ -39,6 +42,7 @@
 
   <header class="site-header">
     <nav class="top-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="#">Chengkuan Feng</a>
       <div class="nav-links">
         <a href="#about" aria-current="location">About</a>
         <a href="#education">Education</a>
@@ -46,16 +50,24 @@
         <a href="#projects">Projects</a>
         <a href="#awards">Awards</a>
         <a href="#contact">Contact</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
         <svg class="icon theme-moon" aria-hidden="true"><use href="#icon-moon"/></svg>
         <svg class="icon theme-sun" aria-hidden="true"><use href="#icon-sun"/></svg>
       </button>
     </nav>
+    <div class="reading-progress" aria-hidden="true"></div>
   </header>
 
   <div class="page-shell">
     <main id="main" class="main-content">
+      <div class="quick-actions" role="group" aria-label="Quick actions">
+        <button class="quick-action" type="button" data-copy="fckqwq@gmail.com"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy email</button>
+        <a class="quick-action" href="assets/feng-chengkuan-cv.pdf" download="Chengkuan-Feng-CV-Chinese.pdf"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg>Download CV</a>
+        <button class="quick-action" type="button" data-print><svg class="icon" aria-hidden="true"><use href="#icon-print"/></svg>Print</button>
+      </div>
+
       <header class="profile" aria-label="Profile">
         <img class="portrait" src="assets/avatar.jpg" alt="Profile avatar for Chengkuan Feng" width="220" height="220" fetchpriority="high">
         <div class="profile-details">
@@ -188,14 +200,32 @@
         <p>I serve as <strong>captain of the ACM training team at China Three Gorges University</strong> and as an assistant class advisor. My university honors include Outstanding Communist Youth League Member, university scholarships, and Merit Student.</p>
       </section>
 
-      <section id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <p>If you're interested in my research or projects, feel free to email me. You can also find me on GitHub.</p>
-        <div class="contact-actions"><a href="mailto:fckqwq@gmail.com"><svg class="icon"><use href="#icon-mail"/></svg>fckqwq@gmail.com</a><a href="https://github.com/fckqwq" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#icon-github"/></svg>fckqwq<svg class="icon external-icon"><use href="#icon-arrow"/></svg></a><a href="assets/feng-chengkuan-cv.pdf" download="Chengkuan-Feng-CV-Chinese.pdf"><svg class="icon"><use href="#icon-file"/></svg>Download CV (Chinese)</a></div>
-      </section>
-
-      <footer class="site-footer"><span>© 2026 Chengkuan Feng</span><span>Last updated · <time class="date" datetime="2026-10">October 2026</time></span></footer>
     </main>
   </div>
+
+  <div class="closing">
+    <section id="contact" class="contact-band" aria-labelledby="contact-title">
+      <div class="closing-inner">
+        <h2 id="contact-title">Contact</h2>
+        <p>If you're interested in my research or projects, feel free to email me. You can also find me on GitHub.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:fckqwq@gmail.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>fckqwq@gmail.com</a>
+          <a class="btn btn-secondary" href="assets/feng-chengkuan-cv.pdf" download="Chengkuan-Feng-CV-Chinese.pdf"><svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg>Download CV (Chinese)</a>
+          <a class="contact-link" href="https://github.com/fckqwq" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>fckqwq<svg class="icon external-icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="closing-inner">
+        <span>© 2026 Chengkuan Feng</span>
+        <span>Last updated · <time class="date" datetime="2026-10">October 2026</time></span>
+      </div>
+    </footer>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <button class="back-to-top" type="button" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg>
+  </button>
 </body>
 </html>
