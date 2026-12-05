@@ -286,6 +286,8 @@ svg { flex-shrink: 0; }
 .brand-zhihu { color: #0084ff; }
 .brand-cv { color: #6881ac; }
 
+/* The tooltip opens under its own icon. While one is open the research interests
+   are pushed down, so the tooltip never covers them. */
 .profile-tooltip {
   position: absolute;
   z-index: 12;
@@ -293,7 +295,7 @@ svg { flex-shrink: 0; }
   left: 50%;
   width: max-content;
   max-width: min(220px, calc(100vw - 32px));
-  padding: 8px 12px;
+  padding: 7px 12px;
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--ink);
@@ -333,7 +335,9 @@ svg { flex-shrink: 0; }
   pointer-events: none;
 }
 
-.profile-interests { margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: var(--secondary); }
+.profile-interests { margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: var(--secondary); transition: margin-top 160ms var(--ease); }
+.profile-details:has(.profile-links li:hover) .profile-interests,
+.profile-details:has(.profile-links li:focus-within) .profile-interests { margin-top: 58px; }
 .profile-interests > span { display: inline-block; }
 .interest-separator { padding: 0 6px; color: var(--subtle); }
 
@@ -808,7 +812,7 @@ details[open]::details-content { block-size: auto; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   a, .nav-links a, .theme-toggle, .profile-icon, .profile-tooltip, .work-visual img, summary, summary::after,
-  .nav-indicator, .back-to-top, .btn, .quick-action, .toast, details::details-content { transition: none; }
+  .nav-indicator, .back-to-top, .btn, .quick-action, .toast, .profile-interests, details::details-content { transition: none; }
   .portrait, .profile h1, .profile-role, .profile-links, .profile-interests { animation: none; }
   .will-reveal { opacity: 1; transform: none; }
   /* No movement at all, not even the one-pixel hover lifts. */
