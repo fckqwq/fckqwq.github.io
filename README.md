@@ -6,7 +6,7 @@ This is a static website built with HTML, CSS, and JavaScript. GitHub Pages publ
 
 The page opens with a round avatar beside the name, an italic role line, the profile links and the research interests; on mobile the same block stacks and centres. There is no top navigation bar.
 
-Sections are single column, separated by hairline rules and introduced by a lowercase 36 px title. Body text is 16 px in a sans-serif face (Helvetica / Arial). Light mode is white with near-black text, dark mode is near-black with light text, and Klein blue (`#002fa7`) is the only accent colour.
+Sections are single column, separated by hairline rules and introduced by a lowercase 36 px title. Body text is 18 px in Times (`Times, "Times New Roman", serif`). Light mode is white with near-black text, dark mode is near-black with light text, and Klein blue (`#002fa7`) is the only accent colour.
 
 Contact and the footer form a dark closing band with two buttons (email, CV download). The sun/moon button in the top-right corner switches between light and dark themes; the first visit follows the system preference and manual choices are saved locally in the browser.
 
