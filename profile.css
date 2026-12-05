@@ -145,15 +145,17 @@ svg { flex-shrink: 0; }
 .skip-link:focus { top: 9px; }
 
 /* ---------- Header ---------- */
-.site-header { height: 56px; }
+/* Section navigation, styled like zhengxiawu.github.io: bold serif links on the
+   left, the current one in black, a hairline underneath. */
+.site-header { padding-top: 28px; }
 .top-nav {
   max-width: var(--shell);
-  height: 56px;
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0 var(--gutter) 12px;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
   font-family: var(--font);
   font-size: var(--t-md);
   white-space: nowrap;
@@ -165,27 +167,18 @@ svg { flex-shrink: 0; }
 }
 .nav-brand:hover { color: var(--blue); text-decoration: none; }
 .nav-links {
-  position: relative;
   display: flex;
-  min-width: 0;
-  height: 100%;
-  align-items: stretch;
-  gap: 30px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.nav-links::-webkit-scrollbar { display: none; }
-.nav-links a {
-  flex-shrink: 0;
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  border-bottom: 2px solid transparent;
-  padding-top: 2px;
-  color: var(--secondary);
+  gap: 6px 36px;
+}
+.nav-links a {
+  color: var(--blue);
+  font-weight: 400;
   transition: color 160ms var(--ease);
 }
-.nav-links a:hover,
-.nav-links a[aria-current="location"] { color: var(--blue); }
+.nav-links a:hover { color: var(--link-hover); }
+.nav-links a[aria-current="location"] { color: var(--ink); font-weight: 700; }
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -210,7 +203,7 @@ svg { flex-shrink: 0; }
 :root[data-theme="dark"] .theme-sun { display: block; }
 
 /* ---------- Shell ---------- */
-.page-shell { max-width: var(--shell); margin: 0 auto; padding: 20px var(--gutter) 0; }
+.page-shell { max-width: var(--shell); margin: 0 auto; padding: 30px var(--gutter) 0; }
 
 /* ---------- Profile ---------- */
 .profile {
@@ -591,8 +584,8 @@ code { font-size: .95em; overflow-wrap: anywhere; font-family: inherit; }
 .quick-action:hover { color: var(--blue); background-color: var(--panel); }
 .quick-action .icon { width: 15px; height: 15px; }
 
-/* This layout has no top navigation: the page starts with the portrait. */
-.nav-brand, .nav-links, .reading-progress, .quick-actions { display: none; }
+/* Not used in this layout. */
+.nav-brand, .reading-progress, .quick-actions, .nav-indicator { display: none; }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -753,12 +746,11 @@ details[open]::details-content { block-size: auto; }
 @media (max-width: 720px) {
   :root { --gutter: 20px; }
   .back-to-top { right: 16px; bottom: 16px; width: 36px; height: 36px; }
-  .site-header { height: 54px; }
-  .top-nav { height: 53px; padding: 0 12px 0 20px; gap: 16px; }
-  .nav-brand { display: none; }
-  .nav-links { gap: 22px; font-size: 13px; }
+  .site-header { padding-top: 16px; }
+  .top-nav { padding: 0 20px 10px; gap: 12px; align-items: flex-start; }
+  .nav-links { gap: 4px 16px; font-size: 14px; }
   .theme-toggle { flex-basis: 34px; width: 34px; height: 34px; }
-  .page-shell { padding-top: 32px; }
+  .page-shell { padding-top: 22px; }
   .profile {
     flex-direction: column;
     gap: 18px;
